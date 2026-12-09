@@ -27,10 +27,11 @@ namespace ToDoListAPI.Controllers
 
         // POST api/<ToDoListController>
         [HttpPost]
-        public void Post([FromBody] string description)
+        public void Post(string description, string assignedName)
         {
             ToDoTask newTask = new ToDoTask(description);
             newTask.Create();
+            newTask.AssignPerson(assignedName);
         }
 
         // PUT api/<ToDoListController>/5
